@@ -1,8 +1,8 @@
-const mongoose = require('mongoose');
+import { Schema, model } from 'mongoose';
 
-const PostSchema = new mongoose.Schema({
-    user : { type : mongoose.Schema.Types.ObjectId, ref: 'User',required:true },
+const PostSchema = new Schema({
+    user : { type : Schema.Types.ObjectId, ref: 'User',required:true },
     text : { type : String, required : true },   
 },{ timestamps : true });
 
-module.exports = mongoose.model('Post',PostSchema);
+export default model('Post',PostSchema);

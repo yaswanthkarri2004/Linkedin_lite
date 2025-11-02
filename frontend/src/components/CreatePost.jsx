@@ -7,10 +7,10 @@ export default function CreatePost({ onNewPost }){
     e.preventDefault();
     if(!text.trim()) return;
     try {
-      const res = await API.post('/posts', { text });
-      onNewPost(res.data);
+      const res = await API.post('/posts/', { text });
+      // onNewPost(res.data);
       setText('');
-    } catch(err){ alert('Error creating post'); }
+    } catch(err){ alert('Error creating post'+err); }
   };
   return (
     <form onSubmit={submit}>
